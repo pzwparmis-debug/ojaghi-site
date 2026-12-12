@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8dce8">
+  <title>آموزش HTML و CSS | هنرستان تربیت</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+
+    :root{--bg:#fff9fc;--panel:#ffffff;--panel2:#edf6ff;--text:#34445b;--muted:#718096;--purple:#e9aeca;--cyan:#9bc9e8;--pink:#eaa8c4;--line:rgba(112,139,166,.20);--shadow:0 18px 45px rgba(139,164,190,.16)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(135deg,#fff8fb 0%,#f2f8ff 55%,#fffafd 100%);color:var(--text);font-family:'Vazirmatn',Tahoma,sans-serif;line-height:1.9}
+    a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.container{width:min(1120px,calc(100% - 40px));margin:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(255,250,253,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:1.12rem}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#f1c5d9,#b9d9f0);display:grid;place-items:center;box-shadow:0 8px 24px #d9b8d455;font-size:1.15rem;color:#40536a}.brand small{display:block;color:var(--muted);font-size:.68rem;font-weight:500;margin-top:-5px}.links{display:flex;gap:25px;color:var(--muted);font-size:.9rem}.links a:hover{color:#78aecd}.nav-cta,.btn{border:0;border-radius:13px;padding:10px 18px;background:#efc6d9;color:#43536a;font-weight:800;transition:.2s}.nav-cta:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.02)}
+    .hero{padding:82px 0 68px;display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center}.badge{display:inline-flex;align-items:center;gap:8px;color:#6599b9;background:#e8f4fc;border:1px solid #d5eaf7;border-radius:50px;padding:5px 13px;font-size:.82rem}.hero h1{font-size:clamp(2.2rem,5vw,4.2rem);line-height:1.25;margin:20px 0 15px;font-weight:900;letter-spacing:-1.5px}.gradient{background:linear-gradient(90deg,#82b9dc,#d99ab9 60%,#9abfe0);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:570px;font-size:1.04rem}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.btn.secondary{background:#eaf4fb;color:#526b83;border:1px solid #d9eaf5}.hero-note{color:var(--muted);font-size:.8rem;margin-top:18px}.code-window{background:#f4f8fc;border:1px solid #dce8f1;border-radius:22px;box-shadow:var(--shadow);overflow:hidden;transform:rotate(-1deg)}.window-head{height:48px;display:flex;align-items:center;gap:7px;padding:0 17px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.75rem}.dot{width:9px;height:9px;border-radius:50%;background:#e9a8bd}.dot:nth-child(2){background:#e9d29b}.dot:nth-child(3){background:#a9d8c0}.filename{margin-right:auto}.code{direction:ltr;text-align:left;padding:22px 24px;font: .91rem/2 'Courier New',monospace;color:#52677f;white-space:pre-wrap}.tag{color:#c16e98}.attr{color:#5798bd}.value{color:#7a9c70}.comment{color:#99a9b9}.code-footer{padding:12px 20px;background:#eaf2f8;color:var(--muted);font-size:.75rem}
+    section{padding:58px 0}.section-head{text-align:center;margin-bottom:32px}.eyebrow{color:#6599b9;font-size:.8rem;font-weight:800}.section-head h2{font-size:2rem;margin:5px 0}.section-head p{color:var(--muted);margin:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:10px}.stat,.card{background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 25px rgba(150,174,197,.08)}.stat strong{font-size:1.6rem;color:#78aecd;display:block}.stat span{color:var(--muted);font-size:.85rem}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:17px}.lesson{position:relative;overflow:hidden}.lesson-number{display:inline-grid;place-items:center;width:39px;height:39px;border-radius:12px;background:#f8e8f0;color:#bd7d9d;font-weight:900;margin-bottom:9px}.lesson h3{margin:0 0 7px;font-size:1.15rem}.lesson p{color:var(--muted);font-size:.9rem;margin:0 0 14px}.mini-code{direction:ltr;text-align:left;background:#f1f6fa;border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:#59728b;font: .83rem/1.8 'Courier New',monospace;overflow:auto}.tip{border-right:3px solid #9bc9e8;background:#edf7fc;padding:12px 15px;border-radius:9px;color:#58718a;font-size:.88rem;margin-top:12px}
+    .playground{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}.editor,.preview{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:#f7fbfe}.panel-title{padding:12px 16px;background:#eaf3f9;border-bottom:1px solid var(--line);font-size:.85rem;font-weight:700;display:flex;justify-content:space-between;align-items:center}.panel-title span{color:var(--muted);font-size:.75rem}.editor textarea{width:100%;height:280px;resize:vertical;border:0;outline:0;background:transparent;color:#52677f;padding:17px;direction:ltr;text-align:left;font: .9rem/1.7 'Courier New',monospace}.preview iframe{display:block;width:100%;height:280px;border:0;background:white}.play-actions{display:flex;justify-content:flex-start;gap:10px;margin-top:13px}.btn.run{background:#c9e6f5;color:#365c76}.btn.reset{background:#f8e8f0;color:#8e5e78;border:1px solid #f0d7e3}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.step{padding:22px}.step b{color:#cb8eaa;font-size:1.5rem}.step h3{margin:5px 0}.step p{color:var(--muted);font-size:.88rem;margin:0}.faq{max-width:800px;margin:auto}.faq details{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 18px;margin:10px 0}.faq summary{font-weight:700;cursor:pointer}.faq p{color:var(--muted);margin-bottom:0;font-size:.9rem}
+    .school-card{background:linear-gradient(135deg,#fff0f6,#edf7ff);border:1px solid #ead8e4;border-radius:22px;padding:28px;box-shadow:var(--shadow)}.school-card h2{margin:0 0 8px}.school-card p{color:#657b91}.school-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.school-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:11px 18px;font-weight:800;background:#e9c2d5;color:#60445a}.school-btn.video{background:#cfe7f5;color:#42657e}.school-btn:hover{transform:translateY(-2px)}.school-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.school-meta div{background:#ffffffb8;border:1px solid #e4eaf0;border-radius:13px;padding:13px}.school-meta strong{display:block;color:#9c6e88;font-size:.85rem}.school-meta span{color:#5d7186;font-size:.9rem}.reservation-note{font-size:.8rem;color:#75869a;margin-top:12px}
+    footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.83rem;text-align:center}.to-top{position:fixed;bottom:20px;left:20px;width:43px;height:43px;border:1px solid var(--line);border-radius:14px;background:#e4eff7;color:#496780;display:none}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:55px}.code-window{max-width:600px;width:100%;margin:auto}.links{display:none}.grid,.playground{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.hero h1{font-size:2.6rem}}
+    @media(max-width:480px){.school-meta{grid-template-columns:1fr}.container{width:min(100% - 28px,1120px)}.nav{height:65px}.nav-cta{padding:8px 12px;font-size:.8rem}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:1.2rem}.hero h1{font-size:2.25rem}.section-head h2{font-size:1.65rem}}
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="container nav">
+    <a class="brand" href="#home"><span class="logo">&lt;/&gt;</span><span>کدنویسی از صفر<small>مسیر ساده‌ی ورود به دنیای وب</small></span></a>
+    <nav class="links"><a href="#html">HTML چیست؟</a><a href="#css">CSS چیست؟</a><a href="#practice">تمرین آنلاین</a><a href="#school">هنرستان و رزرو</a><a href="#faq">سؤالات</a></nav>
+    <a class="nav-cta" href="#practice">شروع تمرین ←</a>
+  </div>
+</header>
+<main>
+  <div class="container hero" id="home">
+    <div>
+      <span class="badge">✦ راهنمای شروع طراحی وب</span>
+      <h1>اولین قدمت را در دنیای <span class="gradient">طراحی وب</span> بردار!</h1>
+      <p>با HTML ساختار صفحه را می‌سازی و با CSS به آن ظاهر و شخصیت می‌دهی. اینجا هر دو را قدم‌به‌قدم، ساده و همراه با مثال یاد می‌گیری.</p>
+      <div class="hero-actions"><a class="btn" href="#html">یادگیری را شروع کن</a><a class="btn secondary" href="#practice">رفتن به محیط تمرین</a></div>
+      <div class="hero-note">بدون نیاز به پیش‌زمینه · مثال‌های قابل اجرا · مناسب شروع از صفر</div>
+    </div>
+    <div class="code-window" aria-label="نمونه کد HTML">
+      <div class="window-head"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="filename">index.html</span></div>
+      <div class="code"><span class="comment">&lt;!-- اولین صفحه وب من --&gt;</span>
+<span class="tag">&lt;h1&gt;</span>سلام دنیا!<span class="tag">&lt;/h1&gt;</span>
+<span class="tag">&lt;p&gt;</span>من دارم طراحی وب یاد می‌گیرم.<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">class=</span><span class="value">"hello"</span><span class="tag">&gt;</span>
+  کلیک کن
+<span class="tag">&lt;/button&gt;</span>
+
+<span class="tag">&lt;style&gt;</span>
+  .hello {
+    background: #9b8cff;
+    border-radius: 12px;
+  }
+<span class="tag">&lt;/style&gt;</span></div>
+      <div class="code-footer">● یک صفحه ساده، فقط با چند خط کد!</div>
+    </div>
+  </div>
+
+  <div class="container stats">
+    <div class="stat"><strong>01</strong><span>یادگیری ساختار با HTML</span></div>
+    <div class="stat"><strong>02</strong><span>زیباسازی با CSS</span></div>
+    <div class="stat"><strong>03</strong><span>تمرین و دیدن نتیجه زنده</span></div>
+  </div>
+
+  <section id="html">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">بخش اول · اسکلت صفحه</span><h2>HTML چیست؟</h2><p>HTML زبان نشانه‌گذاری است؛ با آن مشخص می‌کنی هر بخش صفحه چه معنایی دارد.</p></div>
+      <div class="grid">
+        <article class="card lesson"><span class="lesson-number">۱</span><h3>ساختار اصلی یک سند</h3><p>هر صفحه HTML معمولاً با این قالب شروع می‌شود. تگ‌ها به مرورگر می‌گویند هر بخش چیست.</p><div class="mini-code">&lt;!DOCTYPE html&gt;<br>&lt;html lang="fa"&gt;<br>&nbsp; &lt;head&gt;&lt;title&gt;صفحه من&lt;/title&gt;&lt;/head&gt;<br>&nbsp; &lt;body&gt;محتوای صفحه&lt;/body&gt;<br>&lt;/html&gt;</div></article>
+        <article class="card lesson"><span class="lesson-number">۲</span><h3>عنوان و متن</h3><p>برای تیترها از h1 تا h6 و برای نوشتن پاراگراف از تگ p استفاده کن.</p><div class="mini-code">&lt;h1&gt;عنوان اصلی&lt;/h1&gt;<br>&lt;h2&gt;عنوان فرعی&lt;/h2&gt;<br>&lt;p&gt;این یک پاراگراف است.&lt;/p&gt;</div></article>
+        <article class="card lesson"><span class="lesson-number">۳</span><h3>لینک و تصویر</h3><p>تگ a لینک می‌سازد و تگ img تصویر را نمایش می‌دهد. ویژگی‌ها اطلاعات بیشتری به تگ می‌دهند.</p><div class="mini-code">&lt;a href="https://example.com"&gt;<br>&nbsp; مشاهده سایت<br>&lt;/a&gt;<br>&lt;img src="photo.jpg" alt="توضیح تصویر"&gt;</div></article>
+        <article class="card lesson"><span class="lesson-number">۴</span><h3>لیست‌ها</h3><p>برای فهرست بدون ترتیب از ul و برای هر مورد از li استفاده می‌شود.</p><div class="mini-code">&lt;ul&gt;<br>&nbsp; &lt;li&gt;HTML&lt;/li&gt;<br>&nbsp; &lt;li&gt;CSS&lt;/li&gt;<br>&nbsp; &lt;li&gt;JavaScript&lt;/li&gt;<br>&lt;/ul&gt;</div></article>
+      </div>
+      <div class="tip">نکته: بیشتر تگ‌ها یک تگ باز و یک تگ بسته دارند؛ مثل <b>&lt;p&gt;</b> و <b>&lt;/p&gt;</b>. بعضی تگ‌ها مانند img محتوای متنی ندارند و بسته‌شدن جداگانه نمی‌خواهند.</div>
+    </div>
+  </section>
+
+  <section id="css">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">بخش دوم · ظاهر و طراحی</span><h2>CSS چیست؟</h2><p>CSS به عناصر HTML رنگ، اندازه، فاصله، چیدمان و جلوه‌های بصری می‌دهد.</p></div>
+      <div class="grid">
+        <article class="card lesson"><span class="lesson-number">۱</span><h3>قانون‌های CSS</h3><p>هر قانون از انتخابگر، ویژگی و مقدار تشکیل می‌شود.</p><div class="mini-code">p {<br>&nbsp; color: #9b8cff;<br>&nbsp; font-size: 18px;<br>}</div></article>
+        <article class="card lesson"><span class="lesson-number">۲</span><h3>رنگ و پس‌زمینه</h3><p>با color رنگ نوشته و با background-color رنگ پس‌زمینه را تنظیم کن.</p><div class="mini-code">h1 { color: purple; }<br>body {<br>&nbsp; background-color: #f2f4ff;<br>}</div></article>
+        <article class="card lesson"><span class="lesson-number">۳</span><h3>فاصله‌ها و کادر</h3><p>padding فاصله داخل کادر و margin فاصله بیرون کادر را کنترل می‌کند.</p><div class="mini-code">.card {<br>&nbsp; padding: 20px;<br>&nbsp; margin: 12px;<br>&nbsp; border-radius: 16px;<br>}</div></article>
+        <article class="card lesson"><span class="lesson-number">۴</span><h3>چیدمان با Flexbox</h3><p>برای قرار دادن عناصر کنار هم و مرتب‌کردن آن‌ها از display:flex استفاده کن.</p><div class="mini-code">.container {<br>&nbsp; display: flex;<br>&nbsp; gap: 16px;<br>&nbsp; justify-content: center;<br>&nbsp; align-items: center;<br>}</div></article>
+      </div>
+      <div class="tip">نکته: برای انتخاب یک کلاس در CSS از نقطه استفاده می‌کنیم؛ مثلاً <b>.card</b> و برای انتخاب یک شناسه از #؛ مثلاً <b>#header</b>.</div>
+    </div>
+  </section>
+
+  <section id="practice">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">وقت تجربه کردنه!</span><h2>آزمایشگاه کدنویسی</h2><p>کد HTML و CSS را تغییر بده و روی «اجرای کد» بزن تا نتیجه را ببینی.</p></div>
+      <div class="playground">
+        <div class="editor"><div class="panel-title">✍️ ویرایشگر کد <span>HTML + CSS</span></div><textarea id="codeInput" spellcheck="false" aria-label="ویرایشگر کد"><h1>سلام، طراح وب!</h1>
+<p>این اولین صفحه‌ای است که خودم ساختم.</p>
+<button>شروع یادگیری</button>
+<style>
+  body {
+    font-family: Tahoma, sans-serif;
+    text-align: center;
+    padding: 30px;
+    background: #f3f0ff;
+  }
+  h1 { color: #6654d9; }
+  p { color: #555; }
+  button {
+    background: #7968e8;
+    color: white;
+    border: 0;
+    padding: 12px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+</style></textarea></div>
+        <div class="preview"><div class="panel-title">🖥️ پیش‌نمایش زنده <span>خروجی صفحه</span></div><iframe id="previewFrame" title="پیش‌نمایش کد"></iframe></div>
+      </div>
+      <div class="play-actions"><button class="btn run" id="runBtn">▶ اجرای کد</button><button class="btn reset" id="resetBtn">بازگردانی نمونه</button></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">نقشه راه پیشنهادی</span><h2>چطور بهتر یاد بگیری؟</h2><p>قدم‌های کوچک و تمرین مداوم، تو را به نتیجه می‌رسانند.</p></div>
+      <div class="steps">
+        <div class="card step"><b>۰۱</b><h3>اول HTML</h3><p>تگ‌های پایه را یاد بگیر و یک صفحه ساده با عنوان، متن، تصویر و لینک بساز.</p></div>
+        <div class="card step"><b>۰۲</b><h3>بعد CSS</h3><p>رنگ، فونت، فاصله و چیدمان را تمرین کن تا صفحه‌ات زیباتر و منظم‌تر شود.</p></div>
+        <div class="card step"><b>۰۳</b><h3>یک پروژه بساز</h3><p>یک صفحه معرفی خودت یا صفحه‌ای برای موضوع موردعلاقه‌ات طراحی کن.</p></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="school">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">آموزش تکمیلی و ارتباط با هنرستان</span>
+        <h2>یادگیری همراه با هنرستان تربیت</h2>
+        <p>برای آشنایی بهتر با آموزش، ویدئوی معرفی را ببینید و برای رزرو یا مراجعه حضوری از اطلاعات زیر استفاده کنید.</p>
+      </div>
+
+      <div class="school-card">
+        <h2>آموزش با همراهی سرکار خانم باشکوه</h2>
+        <p>
+          دانش‌آموزان می‌توانند با کمک سرکار خانم باشکوه،
+          مدرس هنرستان تربیت، برای یادگیری بهتر و آشنایی بیشتر با مباحث آموزشی
+          از ویدئوی زیر استفاده کنند.
+        </p>
+
+        <div class="school-actions">
+          <a class="school-btn video" href="https://aparat.com/v/fzvox20" target="_blank" rel="noopener noreferrer">
+            ▶ مشاهده ویدئوی آموزشی در آپارات
+          </a>
+          <a class="school-btn" href="tel:09939056237">
+            ☎ رزرو تلفنی: ۰۹۹۳۹۰۵۶۲۳۷
+          </a>
+        </div>
+
+        <div class="school-meta">
+          <div>
+            <strong>نشانی هنرستان دخترانه تربیت</strong>
+            <span>اکبرآباد، جنب تالار برکت</span>
+          </div>
+          <div>
+            <strong>شماره تماس برای رزرو</strong>
+            <span dir="ltr">09939056237</span>
+          </div>
+        </div>
+
+        <div class="reservation-note">
+          با انتخاب دکمه «رزرو تلفنی»، شماره‌گیر گوشی باز می‌شود و شماره برای تماس آماده خواهد شد؛
+          تماس فقط پس از تأیید شما انجام می‌شود.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">پرسش‌های رایج</span><h2>سؤالات متداول</h2></div>
+      <div class="faq">
+        <details><summary>برای یادگیری HTML و CSS باید برنامه خاصی نصب کنم؟</summary><p>برای شروع فقط یک ویرایشگر متن و مرورگر کافی است. می‌توانی از ویرایشگرهای کد مثل VS Code هم استفاده کنی.</p></details>
+        <details><summary>اول HTML را یاد بگیرم یا CSS؟</summary><p>بهتر است ابتدا با ساختارهای پایه HTML آشنا شوی و سپس CSS را یاد بگیری؛ بعد از آن این دو را هم‌زمان تمرین کن.</p></details>
+        <details><summary>آیا با HTML و CSS می‌توان سایت کامل ساخت؟</summary><p>می‌توانی ظاهر و ساختار سایت‌های زیادی را بسازی. برای قابلیت‌های تعاملی و منطق برنامه معمولاً JavaScript هم لازم می‌شود.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="container">آموزش HTML و CSS · هنرستان دخترانه تربیت ✦ <br>با آرزوی یادگیری و موفقیت برای همه دانش‌آموزان</div></footer>
+<button class="to-top" id="toTop" aria-label="بازگشت به بالا">↑</button>
+<script>
+  const input = document.getElementById('codeInput');
+  const frame = document.getElementById('previewFrame');
+  const originalCode = input.value;
+  function runCode() {
+    const doc = frame.contentDocument || frame.contentWindow.document;
+    doc.open();
+    doc.write(input.value);
+    doc.close();
+  }
+  document.getElementById('runBtn').addEventListener('click', runCode);
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    input.value = originalCode;
+    runCode();
+  });
+  input.addEventListener('keydown', (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') runCode();
+  });
+  const toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', () => {
+    toTop.style.display = window.scrollY > 450 ? 'grid' : 'none';
+  });
+  toTop.addEventListener('click', () => window.scrollTo({top: 0, behavior: 'smooth'}));
+  runCode();
+</script>
+</body>
+</html>
